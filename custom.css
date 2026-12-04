@@ -1,0 +1,122 @@
+/* 畫面最下方的控制列：一條細列（左→右）延音｜音階標記｜八度數，語言切換在最右。色彩與面板一致（neutral-900/90、neutral-700/50） */
+.sb-pill::-webkit-scrollbar{display:none}
+.sb-sw-text,.sb-scale-label{white-space:nowrap}
+.sb-sw,.sb-scale,.sb-div{flex:none}
+.sb-bar{--sb-track-h:1.5rem;--sb-ctl-h:calc(var(--sb-track-h) + .7rem);position:absolute;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;padding:8px;pointer-events:none;font-family:Jura,sans-serif;letter-spacing:normal;color:#e5e5e5}
+.sb-pill{pointer-events:auto;display:flex;align-items:center;flex-wrap:nowrap;justify-content:flex-start;gap:14px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:6px 12px;background:rgba(23,23,23,.9);border:1px solid rgba(64,64,64,.5);border-radius:.75rem;box-shadow:0 0 30px rgba(0,0,0,.3)}
+.sb-div{align-self:stretch;width:1px;margin:2px 0;background:rgba(115,115,115,.55)}
+/* 開關：標籤在左、滑動開關在右（與左側面板同一種樣式；開啟時變銅色） */
+.sb-sw{display:flex;align-items:center;gap:.7rem;padding:.35rem .25rem;border:0;background:none;font:inherit;font-size:.8125rem;line-height:1.1rem;color:#a3a3a3;cursor:pointer;transition:color .2s}
+.sb-sw:hover{color:#fff}
+.sb-sw.sb-on{color:#fff}
+.sb-track{position:relative;flex:none;width:2.75rem;height:var(--sb-track-h);border-radius:9999px;background:#525252;transition:background-color .2s}
+.sb-sw.sb-on .sb-track{background:#8a6d3b}
+.sb-knob{position:absolute;top:.125rem;left:.125rem;width:1.25rem;height:1.25rem;border-radius:9999px;background:#f5f5f5;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .2s}
+.sb-sw.sb-on .sb-knob{transform:translateX(1.25rem)}
+/* 音階：標題與下拉選單合成一格（選了音階時整格變銅色） */
+.sb-scale{position:relative;display:flex;align-items:center;gap:.4rem;padding:.5rem .75rem;border-radius:.5rem;background:rgba(38,38,38,.8);border:1px solid rgba(64,64,64,.5);font-size:.75rem;color:#a3a3a3;transition:background-color .2s,border-color .2s,color .2s}
+.sb-scale:hover{color:#fff}
+.sb-scale.sb-on{background:#8a6d3b;border-color:#c9ab73;color:#fff;box-shadow:0 0 15px rgba(138,109,59,.5)}
+.sb-scale-label{white-space:nowrap;cursor:pointer}
+.sb-select{appearance:none;-webkit-appearance:none;border:0;outline:0;background:transparent;color:inherit;font:inherit;padding:0 1.1rem 0 0;cursor:pointer}
+.sb-select option,.sb-select optgroup{color:#fff;background:#171717}
+.sb-selwrap{position:relative;display:inline-flex;align-items:center}
+.sb-caret{position:absolute;right:0;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.7;font-size:.7rem}
+.sb-scale:has(.sb-select:focus-visible),.sb-sw:focus-visible{outline:2px solid #c9ab73;outline-offset:2px}
+.sb-pill select:focus-visible{outline:none}
+.sb-scale.sb-on span[data-beta]{color:#fff!important;background:rgba(0,0,0,.22)!important;border-color:rgba(255,255,255,.55)!important}
+/* 語言切換：與細列同一排、靠右；外框與細列單行時同高，選中的按鈕與音階下拉框同高。細列在空間夠時置中，不夠時往左讓位；極窄螢幕才疊到細列正上方 */
+.sb-bar>.sb-strip{grid-column:2}
+.sb-oct{flex:none;display:flex;align-items:center}
+.sb-oct-label{white-space:nowrap}
+/* 一列放不下（由程式量測後加上 .sb-two）：同一個面板換成兩行，八度在上、延音＋音階在下，兩行都置中 */
+.sb-two .sb-strip{flex-wrap:wrap;justify-content:center;row-gap:6px}
+.sb-two .sb-oct{order:-1;flex:0 0 100%;justify-content:center}
+.sb-two .sb-oct-div{display:none}
+.sb-langdock{grid-column:3;justify-self:end;align-self:end;display:flex;margin-left:8px;pointer-events:auto}
+.sb-lang{box-sizing:border-box;display:inline-flex;height:var(--sb-pill-h,var(--sb-ctl-h));padding:2px;border-radius:.75rem;background:rgba(23,23,23,.9);border:1px solid rgba(64,64,64,.5);box-shadow:0 0 30px rgba(0,0,0,.3)}
+.sb-lang button{display:flex;align-items:center;align-self:center;height:var(--sb-scale-h,auto);box-sizing:border-box;border:1px solid transparent;border-radius:.5rem;background:none;font:inherit;font-size:.75rem;line-height:1;padding:.1rem .6rem 0;color:#a3a3a3;cursor:pointer;white-space:nowrap;transition:color .2s,background-color .2s,border-color .2s}
+.sb-lang button:hover{color:#fff}
+.sb-lang button.sb-on{background:#8a6d3b;border-color:#c9ab73;color:#fff}
+.sb-lang button:focus-visible{outline:2px solid #c9ab73;outline-offset:1px}
+@media (max-width:339px){
+  .sb-bar{display:flex;justify-content:center}
+  .sb-langdock{position:absolute;right:4px;bottom:100%;margin:0;align-self:auto}
+}
+/* 固定單行。寬度不夠時依序縮減：< 940px 拿掉 Beta、縮小下拉選單；< 540px 再縮短標題與開關；仍放不下時細列可以左右捲動 */
+@media (max-width:939px){
+  .sb-beta{display:none}
+  .sb-pill{gap:10px}
+  .sb-select{max-width:9rem;text-overflow:ellipsis}
+  .sb-sw{gap:.5rem}
+}
+@media (max-width:539px){
+  .sb-more{display:none}
+  .sb-pill{gap:8px;padding:6px 10px}
+  .sb-div{display:none}
+  .sb-sw{font-size:.75rem;gap:.4rem;padding:.35rem .1rem}
+  .sb-bar{--sb-track-h:1.25rem}
+  .sb-track{width:2.25rem}
+  .sb-knob{width:1rem;height:1rem;top:.125rem}
+  .sb-sw.sb-on .sb-knob{transform:translateX(1rem)}
+  .sb-scale{padding:.45rem .55rem;gap:.25rem}
+  .sb-select{max-width:6.5rem}
+}
+@media (max-width:399px){.sb-scale-label:not(.sb-oct-label){display:none}}
+/* 最窄的手機（≤ 359px）：再縮小邊距與開關，讓整列仍然放得進一行 */
+@media (max-width:359px){
+  .sb-bar{padding:6px 4px}
+  .sb-langdock{margin-left:4px}
+  .sb-pill{gap:6px;padding:5px 8px}
+  .sb-scale{padding:.4rem .4rem}
+  .sb-track{width:2rem}
+  .sb-sw.sb-on .sb-knob{transform:translateX(.75rem)}
+}
+
+/* 長按根音標記後：圓盤即時跟手（關掉轉場）；目前對準的音名會亮起 */
+svg[data-root-edit] [data-bowl],svg[data-root-edit] [data-num-counter]{transition:none!important}
+text[data-sel]{fill:#e6c498;stroke:#e6c498;stroke-width:.7px;paint-order:stroke}
+[data-root-marker]:focus{outline:none}
+[data-root-marker]:focus-visible{outline:2px solid #c9ab73;outline-offset:1px}
+
+/* 長按觸發時，標記外圈「彈」一下作為視覺提示 */
+.sb-pop{transform-box:fill-box;transform-origin:center;animation:sb-pop .22s ease-out}
+@keyframes sb-pop{from{transform:scale(.4);opacity:0}60%{transform:scale(1.25);opacity:1}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.sb-pop{animation:none}}
+
+/* 「怎麼玩」：右上角的「?」與第一次開啟時的說明卡（色彩與面板一致） */
+.sb-help{position:absolute;z-index:35;top:calc(1rem + env(safe-area-inset-top,0px));right:calc(1rem + env(safe-area-inset-right,0px));width:2.5rem;height:2.5rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:rgba(23,23,23,.9);border:1px solid rgba(64,64,64,.5);box-shadow:0 0 20px rgba(0,0,0,.25);color:#a3a3a3;font:inherit;font-size:1.05rem;line-height:1;cursor:pointer;transition:color .2s,background-color .2s}
+.sb-help:hover{color:#fff;background:rgba(38,38,38,.95)}
+.sb-help:focus-visible{outline:2px solid #c9ab73;outline-offset:2px}
+@media (min-width:640px){.sb-help{top:calc(1.5rem + env(safe-area-inset-top,0px));right:calc(1.5rem + env(safe-area-inset-right,0px))}}
+.sb-intro-wrap{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,10,.35);touch-action:auto}
+.sb-intro{position:relative;box-sizing:border-box;width:min(30rem,100%);touch-action:pan-y;overscroll-behavior:contain;max-height:100%;overflow-y:auto;padding:1.6rem 1.5rem 1.4rem;border-radius:1rem;background:rgba(23,23,23,.95);border:1px solid rgba(64,64,64,.6);box-shadow:0 0 40px rgba(0,0,0,.35);color:#d4d4d4;font-family:Jura,sans-serif;letter-spacing:normal;user-select:text;-webkit-user-select:text}
+.sb-intro h2{margin:0 0 1rem;font-size:1.25rem;font-weight:400;letter-spacing:.05em;color:#f5f5f5}
+.sb-intro ol{margin:0;padding:0;list-style:none;counter-reset:sbi;display:flex;flex-direction:column;gap:.8rem}
+.sb-intro li{counter-increment:sbi;display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;font-size:.875rem;line-height:1.55}
+.sb-intro li::before{content:counter(sbi);width:1.6rem;height:1.6rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#e6c498;border:1px solid rgba(201,171,115,.55)}
+.sb-intro-go{display:block;width:100%;margin-top:1.3rem;padding:.7rem 1rem;border-radius:.6rem;border:1px solid #c9ab73;background:#8a6d3b;color:#fff;font:inherit;font-size:.9rem;cursor:pointer;box-shadow:0 0 15px rgba(138,109,59,.45);transition:background-color .2s}
+.sb-intro-go:hover{background:#9b7c45}
+.sb-intro-go:focus-visible,.sb-intro-x:focus-visible{outline:2px solid #e6c498;outline-offset:2px}
+.sb-intro-x{position:absolute;top:.6rem;right:.6rem;width:2rem;height:2rem;border:0;border-radius:9999px;background:none;color:#a3a3a3;font-size:1.3rem;line-height:1;cursor:pointer}
+.sb-intro-x:hover{color:#fff;background:rgba(64,64,64,.5)}
+
+/* 說明卡的分頁（怎麼玩／關於）與「關於」內容 */
+.sb-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sb-intro-tabs{display:flex;gap:.3rem;margin:0 2.2rem 1.1rem 0;padding:3px;border-radius:.7rem;background:rgba(38,38,38,.8);border:1px solid rgba(64,64,64,.5);width:max-content;max-width:100%}
+.sb-intro-tabs button{border:1px solid transparent;border-radius:.5rem;background:none;color:#a3a3a3;font:inherit;font-size:.9rem;padding:.45rem .9rem;cursor:pointer;white-space:nowrap;transition:color .2s,background-color .2s}
+.sb-intro-tabs button:hover{color:#fff}
+.sb-intro-tabs button.sb-on{background:#8a6d3b;border-color:#c9ab73;color:#fff}
+.sb-intro-tabs button:focus-visible{outline:2px solid #e6c498;outline-offset:1px}
+.sb-about{display:flex;flex-direction:column;gap:1.1rem}
+.sb-about section{display:flex;flex-direction:column;gap:.45rem}
+.sb-about h3{margin:0;font-size:.78rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#e6c498}
+.sb-about p{margin:0;font-size:.875rem;line-height:1.6;color:#d4d4d4}
+.sb-about-sign{margin-top:.2rem!important;font-size:.75rem!important;letter-spacing:.15em;color:#8a8a8a!important}
+
+/* 左側面板：MIDI 輸出 */
+.sb-midi{margin-top:.4rem;padding-top:.9rem;border-top:1px solid rgba(64,64,64,.6)}
+.sb-midi-port{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:0 0 .75rem;padding:.55rem .75rem;border-radius:.5rem;background:rgba(38,38,38,.8);border:1px solid rgba(64,64,64,.5);font-size:13px;color:#a3a3a3}
+.sb-midi-port .sb-selwrap{min-width:0;flex:1;justify-content:flex-end}
+.sb-midi-port .sb-select{max-width:100%;text-overflow:ellipsis;color:#fff;text-align:right}
+.sb-midi-note{margin:0 0 .5rem;padding:.6rem .75rem;border-radius:.5rem;background:rgba(138,109,59,.12);border:1px solid rgba(138,109,59,.45);font-size:12px;line-height:1.5;color:#d4d4d4;user-select:text;-webkit-user-select:text}

@@ -1,0 +1,21 @@
+{
+  "name": "sonorbis-modulo-12",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SONORBIS Modulo-12: a circular, isomorphic web instrument (Cyclic Isomorphic Controller).",
+  "author": "SONORBIS",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "css": "tailwindcss -c tailwind.config.cjs -i tailwind.input.css -o tailwind.css --minify"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "tailwindcss": "3.4.17"
+  }
+}
