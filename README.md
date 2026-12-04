@@ -4,7 +4,7 @@
 
 [中文](#中文) · [English](#english)
 
-線上試玩 / Play online: https://sonorbis.github.io/modulo-12/
+線上試玩 / Play online: https://sonorbis.github.io/Modulo-12/
 
 ---
 
